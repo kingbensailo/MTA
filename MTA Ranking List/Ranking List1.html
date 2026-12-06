@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MTA Category Ranking Tables | Tournament-by-Tournament</title>
+  <style>
+    :root {
+      --bg-canvas: #f6f4ef;
+      --bg-surface: #ffffff;
+      --bg-subtle: #efece6;
+      --bg-accent-soft: #eef6f4;
+      --ink-primary: #13221d;
+      --ink-secondary: #495953;
+      --ink-muted: #75857f;
+      --brand-deep: #0d2b24;
+      --brand-teal: #0f766e;
+      --gold: #b47b1e;
+      --gold-bg: #fef7e6;
+      --silver: #475569;
+      --silver-bg: #f1f5f9;
+      --bronze: #9a3412;
+      --bronze-bg: #fff7ed;
+      --border: #e2dcd2;
+      --border-strong: #cfc7ba;
+      --radius-lg: 16px;
+      --radius-md: 10px;
+      --radius-pill: 999px;
+      --shadow-card: 0 8px 24px rgba(13, 43, 36, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      line-height: 1.45;
+      padding: 32px 20px 72px;
+    }
+
+    .page-wrap {
+      max-width: 1360px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .page-header {
+      background: linear-gradient(125deg, var(--brand-deep) 0%, #164238 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 28px 32px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .page-header .eyebrow {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #f6cb7b;
+      margin-bottom: 6px;
+    }
+
+    .page-header h1 {
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .page-header p {
+      color: #d6e3de;
+      font-size: 0.92rem;
+      margin-top: 4px;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .home-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .home-btn:hover,
+    .home-btn:focus-visible {
+      background: rgba(255, 255, 255, 0.22);
+      border-color: #f6cb7b;
+      color: #f6cb7b;
+      outline: none;
+    }
+
+    /* Event Switcher */
+    .event-tabs {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+    }
+
+    .event-tab {
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 7px 16px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .event-tab.active {
+      background: var(--brand-deep);
+      color: #ffffff;
+    }
+
+    /* Controls Bar */
+    .controls-bar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .filters-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .dropdown-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dropdown-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+    }
+
+    .ranking-select {
+      appearance: none;
+      -webkit-appearance: none;
+      background-color: var(--bg-subtle);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 8px 36px 8px 13px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2313221d' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 11px center;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .ranking-select:hover,
+    .ranking-select:focus {
+      outline: none;
+      border-color: var(--brand-teal);
+      background-color: var(--bg-accent-soft);
+    }
+
+    .quick-standings-select {
+      min-width: 250px;
+    }
+
+    /* Category Section & Table Card */
+    .category-section {
+      margin-bottom: 32px;
+      scroll-margin-top: 20px;
+    }
+
+    .category-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .category-banner {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(to right, #faf8f4, #ffffff);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .category-title-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .category-badge {
+      background: var(--brand-deep);
+      color: #ffffff;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+    }
+
+    .division-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-accent-soft);
+      color: var(--brand-teal);
+      border: 1px solid rgba(15, 118, 110, 0.2);
+    }
+
+    .category-banner h2 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--ink-primary);
+    }
+
+    .category-meta {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    /* Responsive Scrollable Table */
+    .table-scroller {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table.ranking-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.86rem;
+      min-width: 980px;
+    }
+
+    .ranking-table thead th {
+      background: var(--bg-subtle);
+      color: var(--ink-secondary);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-strong);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .ranking-table thead th.col-rank,
+    .ranking-table thead th.col-player {
+      text-align: left;
+    }
+
+    .ranking-table th.col-rank,
+    .ranking-table td.col-rank {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      width: 68px;
+      min-width: 68px;
+    }
+
+    .ranking-table th.col-player,
+    .ranking-table td.col-player {
+      position: sticky;
+      left: 68px;
+      z-index: 2;
+      min-width: 235px;
+      border-right: 1px solid var(--border);
+    }
+
+    .ranking-table thead th.col-rank,
+    .ranking-table thead th.col-player {
+      z-index: 3;
+      background: var(--bg-subtle);
+    }
+
+    .ranking-table tbody td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+      vertical-align: middle;
+      background: var(--bg-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ranking-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .ranking-table tbody tr:hover td {
+      background: #fbfaf7;
+    }
+
+    .ranking-table tbody tr.highlighted-row td {
+      background: var(--bg-accent-soft);
+    }
+
+    .rank-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-md);
+      font-weight: 800;
+      font-size: 0.85rem;
+      background: var(--bg-subtle);
+      color: var(--ink-primary);
+    }
+
+    .rank-pill.r1 {
+      background: var(--gold-bg);
+      color: var(--gold);
+      border: 1px solid rgba(180, 123, 30, 0.35);
+    }
+
+    .rank-pill.r2 {
+      background: var(--silver-bg);
+      color: var(--silver);
+      border: 1px solid rgba(71, 85, 105, 0.3);
+    }
+
+    .rank-pill.r3 {
+      background: var(--bronze-bg);
+      color: var(--bronze);
+      border: 1px solid rgba(154, 52, 18, 0.3);
+    }
+
+    .player-name {
+      font-weight: 700;
+      color: var(--ink-primary);
+      display: block;
+    }
+
+    .player-sub {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .pts-cell {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: #f8faf9;
+      border: 1px solid #e6ece9;
+    }
+
+    .pts-cell.top-score {
+      background: var(--gold-bg);
+      border-color: rgba(180, 123, 30, 0.4);
+    }
+
+    .pts-num {
+      font-weight: 700;
+      color: var(--ink-primary);
+      font-size: 0.85rem;
+    }
+
+    .stage-tag {
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 1px 6px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-accent-soft);
+      color: var(--brand-teal);
+    }
+
+    .pts-cell.top-score .stage-tag {
+      background: rgba(180, 123, 30, 0.18);
+      color: var(--gold);
+    }
+
+    .dash {
+      color: #b8c2bd;
+      font-weight: 600;
+    }
+
+    .col-total {
+      font-weight: 800;
+      font-size: 0.94rem;
+      color: var(--brand-deep);
+      background: #f5f8f7 !important;
+      border-left: 1px solid var(--border);
+    }
+
+    .empty-state {
+      padding: 28px 24px;
+      text-align: center;
+      color: var(--ink-muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 640px) {
+      .page-header {
+        padding: 22px 20px;
+      }
+
+      .category-banner {
+        padding: 16px 18px;
+      }
+
+      .ranking-table th.col-player,
+      .ranking-table td.col-player {
+        min-width: 185px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="page-header">
+      <div>
+        <div class="eyebrow">Mizoram Tennis Association · Category Standings</div>
+        <h1>Tournament-by-Tournament Rankings</h1>
+        <p>Filter by division, age group, and singles/doubles event to inspect ranked standings.</p>
+      </div>
+      <div class="header-actions">
+        <a href="../index1.html" class="home-btn" aria-label="Go to Home page">← Home</a>
+        <div class="event-tabs" role="tablist" aria-label="Select event type">
+          <button class="event-tab active" role="tab" aria-selected="true" data-event="singles">Singles</button>
+          <button class="event-tab" role="tab" aria-selected="false" data-event="doubles">Doubles</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="controls-bar" aria-label="Ranking filters">
+      <div class="filters-left">
+        <div class="dropdown-group">
+          <label class="dropdown-label" for="divisionDropdown">Division:</label>
+          <select id="divisionDropdown" class="ranking-select">
+            <option value="all">All Divisions</option>
+            <option value="boys">Boys</option>
+            <option value="girls">Girls</option>
+            <option value="mens">Men</option>
+            <option value="womens">Women</option>
+          </select>
+        </div>
+
+        <div class="dropdown-group">
+          <label class="dropdown-label" for="ageDropdown">Age Group:</label>
+          <select id="ageDropdown" class="ranking-select">
+            <option value="all">All Age Groups</option>
+            <option value="u10">Under-10 (U10)</option>
+            <option value="u12">Under-12 (U12)</option>
+            <option value="u14">Under-14 (U14)</option>
+            <option value="u16">Under-16 (U16)</option>
+            <option value="u18">Under-18 (U18)</option>
+            <option value="senior">Senior / Open</option>
+            <option value="35+">35+</option>
+            <option value="45+">45+</option>
+            <option value="50+">50+</option>
+            <option value="55+">55+</option>
+            <option value="60+">60+</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="dropdown-group">
+        <label class="dropdown-label" for="rankedListDropdown">Quick Jump:</label>
+        <select id="rankedListDropdown" class="ranking-select quick-standings-select">
+          <option value="">Jump to a ranked entry...</option>
+        </select>
+      </div>
+    </section>
+
+    <main id="categoryTablesContainer"></main>
+  </div>
+
+  <script>
+    const TOURNAMENTS = [
+      "Lalzuia Open",
+      "Mizoram Open",
+      "Aizawl Open",
+      "Lunglei Open",
+      "Kolasib Open",
+      "Serchhip Open",
+      "Champhai Open",
+      "Mamit Open",
+      "MTA Golden Jubilee"
+    ];
+
+    const DIVISIONS = [
+      { id: "boys", label: "Boys" },
+      { id: "girls", label: "Girls" },
+      { id: "mens", label: "Men" },
+      { id: "womens", label: "Women" }
+    ];
+
+    const AGE_GROUPS = [
+      { id: "u10", label: "Under-10", code: "U10", divisions: ["boys", "girls"] },
+      { id: "u12", label: "Under-12", code: "U12", divisions: ["boys", "girls"] },
+      { id: "u14", label: "Under-14", code: "U14", divisions: ["boys", "girls"] },
+      { id: "u16", label: "Under-16", code: "U16", divisions: ["boys", "girls"] },
+      { id: "u18", label: "Under-18", code: "U18", divisions: ["boys", "girls"] },
+      { id: "senior", label: "Senior", code: "SR", divisions: ["mens", "womens"] },
+      { id: "35+", label: "35+", code: "35+", divisions: ["mens", "womens"] },
+      { id: "45+", label: "45+", code: "45+", divisions: ["mens", "womens"] },
+      { id: "50+", label: "50+", code: "50+", divisions: ["mens", "womens"] },
+      { id: "55+", label: "55+", code: "55+", divisions: ["mens", "womens"] },
+      { id: "60+", label: "60+", code: "60+", divisions: ["mens", "womens"] }
+    ];
+
+    // Build all valid Division x Age Group combinations automatically
+    const CATEGORIES = [];
+    DIVISIONS.forEach((div) => {
+      AGE_GROUPS.forEach((age) => {
+        if (age.divisions.includes(div.id)) {
+          CATEGORIES.push({
+            id: `${div.id}-${age.id}`,
+            division: div.id,
+            divisionLabel: div.label,
+            age: age.id,
+            ageLabel: age.label,
+            code: `${div.label[0]}${age.code}`
+          });
+        }
+      });
+    });
+
+    const ENTRIES = [
+      // Boys U14 Singles & Doubles
+      {
+        division: "boys", age: "u14", event: "singles",
+        name: "Lalremruata Fanai", club: "Aizawl Tennis Club", district: "Aizawl",
+        results: [
+          { tournament: "Mizoram Open", stage: "W", points: 160 },
+          { tournament: "Aizawl Open", stage: "F", points: 950 },
+          { tournament: "Kolasib Open", stage: "W", points: 900 },
+          { tournament: "Serchhip Open", stage: "SF", points: 300 }
+        ]
+      },
+      {
+        division: "boys", age: "u14", event: "singles",
+        name: "Zodingliana Ralte", club: "Lunglei District TA", district: "Lunglei",
+        results: [
+          { tournament: "Lalzuia Open", stage: "SF", points: 800 },
+          { tournament: "Lunglei Open", stage: "W", points: 1200 },
+          { tournament: "Champhai Open", stage: "F", points: 470 },
+          { tournament: "Mamit Open", stage: "SF", points: 225 }
+        ]
+      },
+      {
+        division: "boys", age: "u14", event: "doubles",
+        name: "Lalremruata Fanai / Vanlalhruaia Pachuau", club: "Aizawl Tennis Club", district: "Aizawl",
+        results: [
+          { tournament: "Mizoram Open", stage: "W", points: 2000 },
+          { tournament: "Aizawl Open", stage: "W", points: 1500 },
+          { tournament: "Kolasib Open", stage: "SF", points: 340 }
+        ]
+      },
+      {
+        division: "boys", age: "u14", event: "doubles",
+        name: "Zodingliana Ralte / Hmingthansanga", club: "Lunglei District TA", district: "Lunglei",
+        results: [
+          { tournament: "Lunglei Open", stage: "W", points: 1200 },
+          { tournament: "Lalzuia Open", stage: "QF", points: 450 },
+          { tournament: "Champhai Open", stage: "W", points: 750 }
+        ]
+      },
+
+      // Girls U14 Singles & Doubles
+      {
+        division: "girls", age: "u14", event: "singles",
+        name: "Malsawmtluangi Sailo", club: "Kolasib Court Club", district: "Kolasib",
+        results: [
+          { tournament: "Mizoram Open", stage: "QF", points: 450 },
+          { tournament: "Kolasib Open", stage: "F", points: 560 },
+          { tournament: "Serchhip Open", stage: "W", points: 800 }
+        ]
+      },
+      {
+        division: "girls", age: "u14", event: "doubles",
+        name: "Malsawmtluangi Sailo / Remlalhruaii", club: "Kolasib Court Club", district: "Kolasib",
+        results: [
+          { tournament: "Kolasib Open", stage: "W", points: 900 },
+          { tournament: "Serchhip Open", stage: "F", points: 500 }
+        ]
+      },
+
+      // Boys U18 Singles & Doubles
+      {
+        division: "boys", age: "u18", event: "singles",
+        name: "Benjamin Zorinsanga", club: "Lunglei District TA", district: "Lunglei",
+        results: [
+          { tournament: "Lalzuia Open", stage: "W", points: 2000 },
+          { tournament: "Mizoram Open", stage: "F", points: 1300 },
+          { tournament: "Lunglei Open", stage: "W", points: 1200 },
+          { tournament: "Aizawl Open", stage: "SF", points: 580 }
+        ]
+      },
+      {
+        division: "boys", age: "u18", event: "doubles",
+        name: "Benjamin Zorinsanga / Lalrinngheta Pachuau", club: "Lunglei / Zauva TC", district: "Lunglei",
+        results: [
+          { tournament: "Lalzuia Open", stage: "F", points: 1300 },
+          { tournament: "Lunglei Open", stage: "W", points: 1200 },
+          { tournament: "Kolasib Open", stage: "F", points: 560 }
+        ]
+      },
+
+      // Girls U18 Singles & Doubles
+      {
+        division: "girls", age: "u18", event: "singles",
+        name: "Lalrinsiami Sailo", club: "Khatla Courts", district: "Aizawl",
+        results: [
+          { tournament: "Mizoram Open", stage: "W", points: 2000 },
+          { tournament: "Aizawl Open", stage: "W", points: 1500 },
+          { tournament: "Serchhip Open", stage: "F", points: 500 }
+        ]
+      },
+      {
+        division: "girls", age: "u18", event: "doubles",
+        name: "Lalrinsiami Sailo / Cindy Lalhriatpuii", club: "Khatla Courts", district: "Aizawl",
+        results: [
+          { tournament: "Mizoram Open", stage: "W", points: 2000 },
+          { tournament: "Aizawl Open", stage: "F", points: 950 }
+        ]
+      },
+
+      // Men Senior Singles & Doubles
+      {
+        division: "mens", age: "senior", event: "singles",
+        name: "Innocent Lalrindika", club: "Mizoram Police Tennis Club", district: "Aizawl",
+        results: [
+          { tournament: "Lalzuia Open", stage: "W", points: 160 },
+          { tournament: "Mamit Open", stage: "W", points: 130 },
+          { tournament: "Kolasib Open", stage: "W", points: 130 },
+          { tournament: "MTA Golden Jubilee", stage: "W", points: 160 },
+          { tournament: "Aizawl Open", stage: "W", points: 160},
+          { tournament: "Serchhip Open", stage: "W", points: 160}
+        ]
+      },
+      {
+        division: "mens", age: "senior", event: "singles",
+        name: "Joseph Zotinkhuma", club: "K-12", district: "Aizawl",
+        results: [
+          { tournament: "Lalzuia Open", stage: "F", points: 130 },
+          { tournament: "Mamit Open", stage: "F", points: 80 },
+          { tournament: "Kolasib Open", stage: "F", points: 80 },
+          { tournament: "MTA Golden Jubilee", stage: "SF", points: 80 },
+          { tournament: "Aizawl Open", stage: "F", points: 120 }
+        ]
+      },
+      {
+        division: "mens", age: "senior", event: "singles",
+        name: "JH. Lalhruaizela", club: "Ramhlun Tennis Club", district: "Aizawl",
+        results: [
+          { tournament: "Lalzuia Open", stage: "SF", points: 80 },
+          { tournament: "Mamit Open", stage: "F", points: 80 },
+          { tournament: "Kolasib Open", stage: "SF", points: 80 },
+          { tournament: "MTA Golden Jubilee", stage: "F", points: 120 },
+          { tournament: "Aizawl Open", stage: "SF", points: 80 }
+        ]
+      },
+      {
+        division: "mens", age: "senior", event: "doubles",
+        name: "Innocent Lalrindika", club: "MPTC", district: "Aizawl",
+        results: [
+          { tournament: "Lalzuia Open", stage: "W", points: 2000 },
+          { tournament: "Mizoram Open", stage: "W", points: 2000 },
+          { tournament: "Aizawl Open", stage: "W", points: 1500 }
+        ]
+      },
+
+      // Women Senior Singles & Doubles
+      {
+        division: "womens", age: "senior", event: "singles",
+        name: "HT Lalengmawii", club: "THETA", district: "Aizawl",
+        results: [
+          { tournament: "Lalzuia Open", stage: "F", points: 1300 },
+          { tournament: "Mizoram Open", stage: "SF", points: 800 },
+          { tournament: "Serchhip Open", stage: "W", points: 800 }
+        ]
+      },
+      {
+        division: "womens", age: "senior", event: "doubles",
+        name: "HT Lalengmawii / Lalrinsiami Sailo", club: "THETA / Khatla", district: "Aizawl",
+        results: [
+          { tournament: "Mizoram Open", stage: "F", points: 1300 },
+          { tournament: "Champhai Open", stage: "W", points: 750 }
+        ]
+      },
+
+      // Men 35+ Singles
+      {
+        division: "mens", age: "35+", event: "singles",
+        name: "Joseph Zotinkhuma", club: "K-12", district: "Aizawl",
+        results: [
+          { tournament: "Lalzuia Open", stage: "W", points: 160 },
+          { tournament: "MTA Golden Jubilee", stage: "W", points: 160 },
+          { tournament: "Kolasib Open", stage: "W", points: 160 },
+          { tournament: "Aizawl Open", stage: "W", points: 160 }
+        ]
+      },
+      {
+        division: "mens", age: "35+", event: "singles",
+        name: "Benjamin Lalthanzuala Sailo", club: "Kolasib Tennis Club", district: "Kolasib",
+        results: [
+          { tournament: "Lalzuia Open", stage: "F", points: 120 },
+          { tournament: "Kolasib Open", stage: "F", points: 80 },
+          { tournament: "MTA Golden Jubilee", stage: "F", points: 80 },
+          { tournament: "Aizawl Open", stage: "F", points: 120 }
+        ]
+      },
+
+      // Men 45+ Singles & Doubles
+      {
+        division: "mens", age: "45+", event: "singles",
+        name: "Lalthanmawia", club: "Aizawl Tennis Club", district: "Aizawl",
+        results: [
+          { tournament: "Mizoram Open", stage: "W", points: 2000 },
+          { tournament: "Lunglei Open", stage: "W", points: 1200 },
+          { tournament: "Kolasib Open", stage: "F", points: 560 }
+        ]
+      },
+      {
+        division: "mens", age: "45+", event: "singles",
+        name: "C. Lalduhawma", club: "Lunglei District TA", district: "Lunglei",
+        results: [
+          { tournament: "Lunglei Open", stage: "F", points: 760 },
+          { tournament: "Kolasib Open", stage: "W", points: 900 },
+          { tournament: "Mamit Open", stage: "F", points: 380 }
+        ]
+      },
+      {
+        division: "mens", age: "45+", event: "doubles",
+        name: "Lalthanmawia Renthlei / Joseph L. Khuma", club: "Aizawl Tennis Club", district: "Aizawl",
+        results: [
+          { tournament: "Mizoram Open", stage: "W", points: 2000 },
+          { tournament: "Aizawl Open", stage: "W", points: 1500 },
+          { tournament: "Lunglei Open", stage: "F", points: 760 }
+        ]
+      }
+    ];
+
+    let activeEvent = "singles";
+    let selectedDivision = "all";
+    let selectedAge = "all";
+
+    const container = document.getElementById("categoryTablesContainer");
+    const divisionDropdown = document.getElementById("divisionDropdown");
+    const ageDropdown = document.getElementById("ageDropdown");
+    const rankedListDropdown = document.getElementById("rankedListDropdown");
+
+    function rankClass(rank) {
+      if (rank === 1) return "rank-pill r1";
+      if (rank === 2) return "rank-pill r2";
+      if (rank === 3) return "rank-pill r3";
+      return "rank-pill";
+    }
+
+    function aggregateTournamentResults(results) {
+      const grouped = new Map();
+      results.forEach((r) => {
+        if (!grouped.has(r.tournament)) {
+          grouped.set(r.tournament, {
+            tournament: r.tournament,
+            points: r.points,
+            stages: [r.stage]
+          });
+        } else {
+          const existing = grouped.get(r.tournament);
+          existing.points += r.points;
+          existing.stages.push(r.stage);
+        }
+      });
+      return grouped;
+    }
+
+    function getRankedRows(cat) {
+      return ENTRIES
+        .filter(
+          (e) =>
+            e.division === cat.division &&
+            e.age === cat.age &&
+            e.event === activeEvent
+        )
+        .map((e, i) => {
+          const groupedMap = aggregateTournamentResults(e.results);
+          const total = e.results.reduce((acc, r) => acc + r.points, 0);
+          const maxPts = Math.max(0, ...Array.from(groupedMap.values()).map((v) => v.points));
+          return {
+            ...e,
+            total,
+            maxPts,
+            groupedMap,
+            rowId: `row-${cat.id}-${activeEvent}-${i}`
+          };
+        })
+        .sort((a, b) => b.total - a.total)
+        .map((item, idx) => ({ ...item, rank: idx + 1 }));
+    }
+
+    function updateRankedDropdown(visibleCategories) {
+      const options = [`<option value="">Jump to a ranked entry...</option>`];
+      visibleCategories.forEach((cat) => {
+        const rows = getRankedRows(cat);
+        rows.forEach((r) => {
+          options.push(
+            `<option value="${r.rowId}">#${r.rank} ${r.name} (${cat.divisionLabel} ${cat.ageLabel} · ${r.total.toLocaleString("en-US")} pts)</option>`
+          );
+        });
+      });
+      rankedListDropdown.innerHTML = options.join("");
+    }
+
+    function renderAllCategories() {
+      const eventTitle = activeEvent === "singles" ? "Singles" : "Doubles";
+      const visibleCategories = CATEGORIES.filter((cat) => {
+        const divMatch = selectedDivision === "all" || cat.division === selectedDivision;
+        const ageMatch = selectedAge === "all" || cat.age === selectedAge;
+        return divMatch && ageMatch;
+      });
+
+      updateRankedDropdown(visibleCategories);
+
+      if (visibleCategories.length === 0) {
+        container.innerHTML = `
+          <div class="category-card">
+            <div class="empty-state">No categories match the selected division and age group filter.</div>
+          </div>
+        `;
+        return;
+      }
+
+      const headersHtml = TOURNAMENTS.map((t) => `<th>${t}</th>`).join("");
+
+      container.innerHTML = visibleCategories
+        .map((cat) => {
+          const rows = getRankedRows(cat);
+
+          const bodyHtml =
+            rows.length === 0
+              ? `<tr><td colspan="${TOURNAMENTS.length + 3}" class="empty-state">No ${eventTitle.toLowerCase()} entries recorded for ${cat.divisionLabel} ${cat.ageLabel} yet.</td></tr>`
+              : rows
+                  .map((player) => {
+                    const tCells = TOURNAMENTS.map((tName) => {
+                      const item = player.groupedMap.get(tName);
+                      if (!item) return `<td><span class="dash">—</span></td>`;
+                      const isTop = item.points === player.maxPts && item.points > 0;
+                      return `
+                        <td>
+                          <div class="pts-cell ${isTop ? "top-score" : ""}">
+                            <span class="pts-num">${item.points.toLocaleString("en-US")}</span>
+                            <span class="stage-tag">${item.stages.join("+")}</span>
+                          </div>
+                        </td>
+                      `;
+                    }).join("");
+
+                    return `
+                      <tr id="${player.rowId}">
+                        <td class="col-rank"><span class="${rankClass(player.rank)}">${player.rank}</span></td>
+                        <td class="col-player">
+                          <span class="player-name">${player.name}</span>
+                          <span class="player-sub">${player.club} · ${player.district}</span>
+                        </td>
+                        ${tCells}
+                        <td class="col-total">${player.total.toLocaleString("en-US")}</td>
+                      </tr>
+                    `;
+                  })
+                  .join("");
+
+          return `
+            <section class="category-section" id="cat-${cat.id}">
+              <div class="category-card">
+                <div class="category-banner">
+                  <div class="category-title-group">
+                    <span class="category-badge">${cat.code}</span>
+                    <span class="division-pill">${cat.divisionLabel}</span>
+                    <h2>${cat.divisionLabel} ${cat.ageLabel} — ${eventTitle}</h2>
+                  </div>
+                  <span class="category-meta">${rows.length} ${rows.length === 1 ? "Entry" : "Entries"} · Gold cell = Best tournament total</span>
+                </div>
+                <div class="table-scroller">
+                  <table class="ranking-table">
+                    <thead>
+                      <tr>
+                        <th class="col-rank">Rank</th>
+                        <th class="col-player">${activeEvent === "singles" ? "Player" : "Doubles Pair"}</th>
+                        ${headersHtml}
+                        <th>Total Pts</th>
+                      </tr>
+                    </thead>
+                    <tbody>${bodyHtml}</tbody>
+                  </table>
+                </div>
+              </div>
+            </section>
+          `;
+        })
+        .join("");
+    }
+
+    document.querySelectorAll(".event-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".event-tab").forEach((t) => {
+          t.classList.remove("active");
+          t.setAttribute("aria-selected", "false");
+        });
+        tab.classList.add("active");
+        tab.setAttribute("aria-selected", "true");
+        activeEvent = tab.dataset.event;
+        renderAllCategories();
+      });
+    });
+
+    divisionDropdown.addEventListener("change", (e) => {
+      selectedDivision = e.target.value;
+      renderAllCategories();
+    });
+
+    ageDropdown.addEventListener("change", (e) => {
+      selectedAge = e.target.value;
+      renderAllCategories();
+    });
+
+    rankedListDropdown.addEventListener("change", (e) => {
+      document.querySelectorAll("tr.highlighted-row").forEach((tr) => {
+        tr.classList.remove("highlighted-row");
+      });
+      const targetId = e.target.value;
+      if (!targetId) return;
+      const targetRow = document.getElementById(targetId);
+      if (targetRow) {
+        targetRow.classList.add("highlighted-row");
+        targetRow.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    });
+
+    renderAllCategories();
+  </script>
+</body>
+</html>

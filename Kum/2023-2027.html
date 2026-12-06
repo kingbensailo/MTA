@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mizoram Tennis Association</title>
+    <style>
+        :root {
+            --primary-color: #024107;
+            --secondary-color: #034e63;
+            --accent-color: #ccff00; /* Tennis Ball Yellow/Green */
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-dark: #2b2d42;
+            --text-muted: #6c757d;
+            --border-color: #021b3b;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), #083b52);
+            color: white;
+            text-align: center;
+            padding: 3rem 1rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+            position: relative;
+        }
+
+        /* Home Button Styling */
+        .home-btn {
+            position: absolute;
+            top: 1.5rem;
+            left: 1.5rem;
+            background-color: rgba(255, 255, 255, 0.15);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            backdrop-filter: blur(5px);
+            transition: background-color 0.2s ease, transform 0.2s ease;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .home-btn:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.5px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 2rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary-color);
+            border-radius: 2px;
+        }
+
+        /* Office Bearers Grid */
+        .office-bearers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .officer-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid var(--border-color);
+        }
+
+        .officer-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        /* Photo Box Styling */
+        .photo-box {
+            width: 100%;
+            height: 240px;
+            background-color: #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .photo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--text-muted);
+        }
+
+        .photo-placeholder svg {
+            width: 64px;
+            height: 64px;
+            fill: #adb5bd;
+            margin-bottom: 0.5rem;
+        }
+
+        .officer-info {
+            padding: 1.25rem;
+        }
+
+        .officer-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 0.25rem;
+        }
+
+        .officer-designation {
+            font-size: 0.95rem;
+            color: var(--secondary-color);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Executive Committee Members List */
+        .committee-section {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2.5rem 2rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        .members-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 1.2rem;
+            margin-top: 1.5rem;
+        }
+
+        .member-item {
+            display: flex;
+            align-items: center;
+            background: #f8fafc;
+            padding: 0.85rem 1rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-dark);
+            transition: background 0.2s ease;
+        }
+
+        .member-item:hover {
+            background: #eef2f6;
+        }
+
+        .member-number {
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-right: 0.75rem;
+            font-size: 0.9rem;
+            min-width: 20px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 3rem;
+            background-color: var(--primary-color);
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 1.75rem;
+            }
+            .home-btn {
+                top: 1rem;
+                left: 1rem;
+                padding: 0.4rem 0.8rem;
+                font-size: 0.8rem;
+            }
+            .container {
+                padding: 1.5rem 1rem;
+            }
+            .members-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <!-- Home Button linked to index.html located in the parent directory -->
+        <a href="../index.html" class="home-btn">&larr; Home</a>
+        
+        <h1>Mizoram Tennis Association</h1>
+        <p>2023 - 2027</p>
+    </header>
+
+    <div class="container">
+        
+        <!-- OFFICE BEARERS SECTION -->
+        <h2 class="section-title">Office Bearers</h2>
+        
+        <div class="office-bearers-grid">
+            
+            <!-- President -->
+            <div class="officer-card">
+                <div class="photo-box">
+                    <div class="photo-placeholder">
+                        <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                        <span><img src="../Thlalak/b.png" alt=""></span>
+                    </div>
+                </div>
+                <div class="officer-info">
+                    <div class="officer-name">C.C. Lalchuangkima</div>
+                    <div class="officer-designation">President</div>
+                </div>
+            </div>
+
+            <!-- Vice President -->
+            <div class="officer-card">
+                <div class="photo-box">
+                    <div class="photo-placeholder">
+                        <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                        <span><img src="../Thlalak/b.png" alt=""></span>
+                    </div>
+                </div>
+                <div class="officer-info">
+                    <div class="officer-name">Rex Zarzoliana</div>
+                    <div class="officer-designation">Vice President</div>
+                </div>
+            </div>
+
+            <!-- Vice President -->
+            <div class="officer-card">
+                <div class="photo-box">
+                    <div class="photo-placeholder">
+                        <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                        <span><img src="../Thlalak/b.png" alt=""></span>
+                    </div>
+                </div>
+                <div class="officer-info">
+                    <div class="officer-name">V.L. Hruaizela Khiangte</div>
+                    <div class="officer-designation">Vice President</div>
+                </div>
+            </div>
+
+            <!-- Vice President -->
+            <div class="officer-card">
+                <div class="photo-box">
+                    <div class="photo-placeholder">
+                        <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                        <span><img src="../Thlalak/b.png" alt=""></span>
+                    </div>
+                </div>
+                <div class="officer-info">
+                    <div class="officer-name">Joseph H. Lalramsanga</div>
+                    <div class="officer-designation">Vice President</div>
+                </div>
+            </div>
+
+            <!-- General Secretary -->
+            <div class="officer-card">
+                <div class="photo-box">
+                    <div class="photo-placeholder">
+                        <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                        <span><img src="../Thlalak/b.png" alt=""></span>
+                    </div>
+                </div>
+                <div class="officer-info">
+                    <div class="officer-name">Dr. M. Sarmah</div>
+                    <div class="officer-designation">Honorary Secretary</div>
+                </div>
+            </div>
+
+            <!-- Joint Secretary -->
+            <div class="officer-card">
+                <div class="photo-box">
+                    <div class="photo-placeholder">
+                        <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                        <span><img src="../Thlalak/b.png" alt=""></span>
+                    </div>
+                </div>
+                <div class="officer-info">
+                    <div class="officer-name">Stephen Lalhriatpuia</div>
+                    <div class="officer-designation">Joint Secretary</div>
+                </div>
+            </div>
+
+            <!-- Joint Secretary -->
+            <div class="officer-card">
+                <div class="photo-box">
+                    <div class="photo-placeholder">
+                        <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                        <span><img src="../Thlalak/b.png" alt=""></span>
+                    </div>
+                </div>
+                <div class="officer-info">
+                    <div class="officer-name">Andrew Lalsangzela Sailo</div>
+                    <div class="officer-designation">Joint Secretary</div>
+                </div>
+            </div>
+
+            <!-- Joint Secretary -->
+            <div class="officer-card">
+                <div class="photo-box">
+                    <div class="photo-placeholder">
+                        <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                        <span><img src="../Thlalak/b.png" alt=""></span>
+                    </div>
+                </div>
+                <div class="officer-info">
+                    <div class="officer-name">Joel Murray</div>
+                    <div class="officer-designation">Joint Secretary</div>
+                </div>
+            </div>
+
+            <!-- Treasurer -->
+            <div class="officer-card">
+                <div class="photo-box">
+                    <div class="photo-placeholder">
+                        <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                        <span><img src="../Thlalak/b.png" alt=""></span>
+                    </div>
+                </div>
+                <div class="officer-info">
+                    <div class="officer-name">Sandeep Sarmah</div>
+                    <div class="officer-designation">Treasurer</div>
+                </div>
+            </div>
+
+                <div class="officer-info">
+                    <div class="officer-name">Name of Financial Secy.</div>
+                    <div class="officer-designation">Financial Secretary</div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- EXECUTIVE COMMITTEE MEMBERS SECTION -->
+        <div class="committee-section">
+            <h2 class="section-title">Executive Committee Members</h2>
+            
+            <div class="members-grid">
+                <div class="member-item"><span class="member-number">1.</span> Pu Lalbiakzama</div>
+                <div class="member-item"><span class="member-number">2.</span> Pu Lalliankima</div>
+                <div class="member-item"><span class="member-number">3.</span> Pu Zothantluanga</div>
+                <div class="member-item"><span class="member-number">4.</span> Pu Chalrosanga Ralte</div>
+                <div class="member-item"><span class="number-number">5.</span> Pu Lalfakzuala Hmar</div>
+                <div class="member-item"><span class="member-number">6.</span> Pu Lalpianfela Chawngthu</div>
+                <div class="member-item"><span class="member-number">7.</span> Pu Dr. Vanlaltanpuia</div>
+                <div class="member-item"><span class="member-number">8.</span> Pu Lalthanmawia</div>
+                <div class="member-item"><span class="member-number">9.</span> Pu K. Laltluangkima</div>
+                <div class="member-item"><span class="member-number">10.</span>Pu Lalmuan Puia</div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Mizoram Tennis Association. All Rights Reserved.</p>
+        <p>Estd. 1976 &bull; Aizawl, Mizoram</p>
+    </footer>
+
+</body>
+</html>

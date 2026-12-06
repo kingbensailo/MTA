@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mizoram Tennis Association</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for modern typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <header class="header">
+        <div class="container nav-container">
+            <div class="logo">
+                <!-- Logo Photo/Image: Replace 'logo.png' with your actual image path or URL -->
+                <img src="./Thlalak/MTA Logo.jfif" alt="Mizoram Tennis Association Logo" class="logo-img" onerror="this.src='https://images.unsplash.com/photo-1595435934249-5df7ed86e1c0?auto=format&amp;fit=crop&amp;w=100&amp;q=80'">
+                <span class="logo-text">MIZORAM TENNIS ASSOCIATION</span>
+            </div>
+            <div class="estd-badge">
+                <i class="fa-solid fa-shield-halved"></i> Estd. 1976
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <h1>Serving Tennis Excellence in Mizoram</h1>
+            <p>Promoting sportsmanship, nurturing local talent, and organizing premier tournaments since 1976.</p>
+            <div class="hero-buttons">
+                <a href="#tournaments" class="btn btn-primary"><i class="fa-solid fa-trophy"></i> Ranking Tournaments</a>
+                <a href="./Tournament Registration/Tournament Registation.html" class="btn btn-primary"><i class="fa-solid fa-pen-to-square"></i> Tournament Registration</a>
+                <a href="#archives" class="btn btn-secondary"><i class="fa-solid fa-calendar-days"></i> Explore Years</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        
+        <!-- Ranking Tournaments Section -->
+        <section id="tournaments" class="section">
+            <div class="container">
+                <div class="section-title">
+                    <h2><i class="fa-solid fa-medal"></i> Ranking Tournaments</h2>
+                    <p>Select a tournament category to view current leaderboards, schedules, and draws, or register for upcoming events.</p>
+                </div>
+
+                
+
+                    <a href="./MTA Ranking List/Ranking List1.html" class="action-btn">
+                        <i class="fa-solid fa-list-ol"></i>
+                        <span>RANKING LIST</span>
+                        <small>Official Player Rankings</small>
+                    </a>
+
+                    <a href="./Tournament Results/Tournament Results.html" class="action-btn year-btn active-year">
+                        <i class="fa-solid fa-square-poll-vertical"></i>
+                        <span>TOURNAMENT RESULTS</span>
+                    </a>
+                </div>
+                
+                <div id="tournament-display" class="display-box">
+                    <p><i class="fa-solid fa-circle-info"></i> Click any ranking tournament button above to load specific tournament details and standings.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Different Year Archives Section -->
+        <section id="archives" class="section bg-light">
+            <div class="container">
+                <div class="section-title">
+                    <h2><i class="fa-solid fa-clock-rotate-left"></i> Kum bithliah hruaitu enna.</h2>
+                    <p>Mizoram Tennis Association hruaitu lo ni tawh te enna.</p>
+                </div>
+                
+                <div class="year-grid">
+                    <a href="./Kum/2023-2027.html" class="year-btn active-year">2023 - 2027</a>
+                </div>
+
+                <div id="year-display" class="display-box">
+                    <h3>MTA Season 1976 Highlights</h3>
+                    <p>Established in Aizawl, Mizoram, the association laid its foundation in 1976 with a vision to build tennis infrastructure and train the first generation of state players.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <p>&copy; 2026 Mizoram Tennis Association. All rights reserved.</p>
+            <p>Estd. 1976 &bull; Aizawl, Mizoram</p>
+        </div>
+    </footer>
+
+    <!-- Simple Interactivity Script -->
+    <script>
+        function filterTournament(tournamentName) {
+            const displayBox = document.getElementById('tournament-display');
+            displayBox.innerHTML = `
+                <h3>${tournamentName}</h3>
+                <p>Showing current rankings in different categories under <strong>Mizoram Tennis Association</strong>.</p>
+                <a href="./Tournament Results/Tournament Results.html" class="btn-sm">View Full Leaderboard</a>
+            `;
+            displayBox.classList.add('highlight');
+            setTimeout(() => displayBox.classList.remove('highlight'), 300);
+        }
+
+        function loadYearData(year) {
+            const displayBox = document.getElementById('year-display');
+            let content = "";
+            
+            if (year === '1976') {
+                content = `<h3>MTA Season 1976 Highlights</h3><p>Established in Aizawl, Mizoram, the association laid its foundation in 1976 with a vision to build tennis infrastructure and train the first generation of state players.</p>`;
+            } else {
+                content = `<h3>Season Archive: ${year}</h3><p>Access historical records, tournament winners, photo galleries, and annual reports recorded by the Mizoram Tennis Association for the year ${year}.</p>`;
+            }
+            
+            displayBox.innerHTML = content;
+            displayBox.classList.add('highlight');
+            setTimeout(() => displayBox.classList.remove('highlight'), 300);
+        }
+    </script>
+</body>
+</html>
