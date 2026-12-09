@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mizoram Tennis Association — Player Rankings</title>
+  <style>
+    :root {
+      --court-green: #14532d;
+      --court-green-dark: #052e16;
+      --court-green-light: #dcfce7;
+      --clay-accent: #c2410c;
+      --clay-light: #ffedd5;
+      --surface: #ffffff;
+      --bg: #f4f6f5;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --radius: 10px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--court-green-dark), var(--court-green));
+      color: #ffffff;
+      padding: 2.25rem 1.25rem;
+      border-bottom: 4px solid var(--clay-accent);
+    }
+
+    .header-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .home-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #ffffff;
+      color: var(--court-green-dark);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      border: 2px solid transparent;
+      transition: all 0.16s ease;
+    }
+
+    .home-btn:hover {
+      background: var(--court-green-light);
+      transform: translateY(-1px);
+    }
+
+    .home-btn:focus-visible {
+      outline: 3px solid var(--clay-light);
+      outline-offset: 2px;
+    }
+
+    .brand-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+
+    header h1 {
+      font-size: clamp(1.5rem, 3vw, 2.25rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      color: #dcfce7;
+      font-size: 0.95rem;
+      margin-top: 0.25rem;
+    }
+
+    .meta-box {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: var(--radius);
+      padding: 0.75rem 1rem;
+      font-size: 0.85rem;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3.5rem;
+    }
+
+    /* Category Selector Card */
+    .categories-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 2rem;
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .panel-header h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .panel-header span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .group-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin: 1.1rem 0 0.6rem;
+    }
+
+    .group-title:first-of-type {
+      margin-top: 0;
+    }
+
+    .button-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 0.65rem;
+    }
+
+    .category-btn {
+      appearance: none;
+      background: #f8fafc;
+      color: var(--text-main);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 0.65rem 0.85rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .category-btn:hover {
+      border-color: var(--court-green);
+      background: var(--court-green-light);
+      color: var(--court-green-dark);
+      transform: translateY(-1px);
+    }
+
+    .category-btn:focus-visible {
+      outline: 3px solid var(--clay-accent);
+      outline-offset: 2px;
+    }
+
+    .category-btn.active {
+      background: var(--court-green);
+      border-color: var(--court-green);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(20, 83, 45, 0.25);
+    }
+
+    /* Leaderboard Section */
+    .leaderboard-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .leaderboard-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .active-category-label {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--court-green-dark);
+    }
+
+    .search-input {
+      width: 100%;
+      max-width: 280px;
+      padding: 0.55rem 0.85rem;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--court-green);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 580px;
+    }
+
+    th, td {
+      padding: 0.8rem 0.9rem;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 0.92rem;
+    }
+
+    th {
+      background: #f8fafc;
+      font-weight: 700;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    .rank-pill {
+      display: inline-block;
+      min-width: 2rem;
+      text-align: center;
+      padding: 0.2rem 0.5rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      background: #e2e8f0;
+      color: var(--text-main);
+    }
+
+    .rank-1 {
+      background: var(--clay-light);
+      color: var(--clay-accent);
+    }
+
+    .points-col {
+      font-weight: 700;
+      color: var(--court-green-dark);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 600px) {
+      .button-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .search-input {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <span class="brand-badge">Official State Rankings</span>
+        <h1>Mizoram Tennis Association</h1>
+        <p>Junior, Open, Senior &amp; Doubles Ranking Categories</p>
+      </div>
+      <div class="header-actions">
+        <a href="../index.html" class="home-btn">← Home</a>
+        <div class="meta-box">
+          <strong>Location:</strong> Aizawl, Mizoram<br />
+          <strong>Season:</strong> 2026 Standings
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="categories-panel" aria-label="Ranking Categories">
+      <div class="panel-header">
+        <h2>Select a Ranking Category</h2>
+        <span>21 Divisions Available</span>
+      </div>
+
+    <div class="group-title">Junior Singles</div>
+      <div class="button-grid">
+        <a href="categories/u10-boys-singles.html" class="category-btn active" aria-current="page" data-category="U10 Boy's Single">U10 Boy's Single</a>
+        <a href="categories/u10-girls-singles.html" class="category-btn" data-category="U10 Girl's Single">U10 Girl's Single</a>
+        <a href="categories/u12-boys-singles.html" class="category-btn" data-category="U12 Boy's Singles">U12 Boy's Singles</a>
+        <a href="categories/u12-girls-singles.html" class="category-btn" data-category="U12 Girl's Singles">U12 Girl's Singles</a>
+        <a href="categories/u14-boys-singles.html" class="category-btn" data-category="U14 Boy's Singles">U14 Boy's Singles</a>
+        <a href="categories/u14-girls-singles.html" class="category-btn" data-category="U14 Girl's Singles">U14 Girl's Singles</a>
+        <a href="categories/u16-boys-singles.html" class="category-btn" data-category="U16 Boy's Singles">U16 Boy's Singles</a>
+        <a href="categories/u16-girls-singles.html" class="category-btn" data-category="U16 Girls Singles">U16 Girls Singles</a>
+        <a href="categories/u18-boys-singles.html" class="category-btn" data-category="U18 Boy's Singles">U18 Boy's Singles</a>
+        <a href="categories/u18-girls-singles.html" class="category-btn" data-category="U18 Girl's Singles">U18 Girl's Singles</a>
+      </div>
+
+      <div class="group-title">Open Singles</div>
+      <div class="button-grid">
+        <a href="./Men's Singles.html" class="category-btn" data-category="Men's Singles">Men's Singles</a>
+        <a href="./Women's Singles.html" class="category-btn" data-category="Women's Singles">Women's Singles</a>
+      </div>
+
+      <div class="group-title">Masters Singles</div>
+      <div class="button-grid">
+        <a href="./35+.html" class="category-btn" data-category="35+ Men's Singles">35+ Men's Singles</a>
+        <a href="categories/45-plus-mens-singles.html" class="category-btn" data-category="45+ Men's Singles">45+ Men's Singles</a>
+        <a href="categories/50-plus-mens-singles.html" class="category-btn" data-category="50+ Men's Singles">50+ Men's Singles</a>
+        <a href="categories/55-plus-mens-singles.html" class="category-btn" data-category="55+ Men's Singles">55+ Men's Singles</a>
+        <a href="categories/60-plus-mens-singles.html" class="category-btn" data-category="60+ Men's Singles">60+ Men's Singles</a>
+      </div>
+
+      <div class="group-title">Doubles</div>
+      <div class="button-grid">
+        <a href="categories/mens-doubles.html" class="category-btn" data-category="Men's Doubles">Men's Doubles</a>
+        <a href="categories/45-plus-mens-doubles.html" class="category-btn" data-category="45+ Men's Doubles">45+ Men's Doubles</a>
+        <a href="categories/50-plus-mens-doubles.html" class="category-btn" data-category="50+ Men's Doubles">50+ Men's Doubles</a>
+        <a href="categories/55-plus-mens-doubles.html" class="category-btn" data-category="55+ Men's Doubles">55+ Men's Doubles</a>
+      </div>
+    </section>
+
+    
+
+  <footer>
+    Mizoram Tennis Association Ranking Portal — Replace sample rows with live tournament points data.
+  </footer>
+</body>
+</html>

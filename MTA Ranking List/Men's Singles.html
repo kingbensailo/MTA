@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mizoram Tennis Association — Men's Singles Rankings</title>
+  <style>
+    :root {
+      --court-green: #14532d;
+      --court-dark: #0f3d21;
+      --court-light: #166534;
+      --clay-accent: #c2410c;
+      --ball-yellow: #eab308;
+      --surface: #ffffff;
+      --bg-tint: #f4f7f5;
+      --text-main: #111827;
+      --text-muted: #4b5563;
+      --border: #d1d5db;
+      --badge-bg: #ecfdf5;
+      --badge-text: #065f46;
+      --shadow: 0 4px 16px rgba(15, 61, 33, 0.08);
+      --radius: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-tint);
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    .site-header {
+      background: linear-gradient(135deg, var(--court-dark), var(--court-green));
+      color: #ffffff;
+      padding: 2rem 1.25rem;
+      border-bottom: 4px solid var(--ball-yellow);
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .header-left {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.45rem;
+    }
+
+    .home-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .home-btn:hover,
+    .home-btn:focus-visible {
+      background-color: var(--ball-yellow);
+      color: #111827;
+      border-color: var(--ball-yellow);
+      outline: none;
+    }
+
+    .brand-eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #fde047;
+      margin-bottom: 0.15rem;
+    }
+
+    .site-header h1 {
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .site-header p {
+      color: #dcfce7;
+      font-size: 0.95rem;
+      margin-top: 0.25rem;
+    }
+
+    .header-meta {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: var(--radius);
+      padding: 0.75rem 1rem;
+      font-size: 0.85rem;
+      color: #f0fdf4;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 3rem;
+    }
+
+    .notice-banner {
+      background-color: #fffbeb;
+      border-left: 4px solid var(--ball-yellow);
+      border-radius: 6px;
+      padding: 0.85rem 1rem;
+      font-size: 0.88rem;
+      color: #78350f;
+      margin-bottom: 1.5rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.1rem 1.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--court-green);
+      margin-top: 0.2rem;
+    }
+
+    .stat-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--court-dark);
+    }
+
+    .section-header span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .table-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow-x: auto;
+      margin-bottom: 2.25rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 780px;
+      text-align: left;
+    }
+
+    thead {
+      background-color: var(--court-green);
+      color: #ffffff;
+    }
+
+    th {
+      padding: 0.85rem 0.9rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 0.8rem 0.9rem;
+      border-bottom: 1px solid #e5e7eb;
+      font-size: 0.9rem;
+      vertical-align: middle;
+    }
+
+    tbody tr:hover {
+      background-color: #f9fafb;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .rank-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      font-weight: 700;
+      font-size: 0.85rem;
+      background-color: #e5e7eb;
+      color: var(--text-main);
+    }
+
+    .rank-1 {
+      background-color: var(--ball-yellow);
+      color: #111827;
+    }
+
+    .rank-2 {
+      background-color: #cbd5e1;
+      color: #111827;
+    }
+
+    .rank-3 {
+      background-color: #fed7aa;
+      color: #7c2d12;
+    }
+
+    .player-name {
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .district-tag {
+      display: inline-block;
+      background-color: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+    }
+
+    .pts-col {
+      font-weight: 700;
+      color: var(--court-green);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .total-pts {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--clay-accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tournaments-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .tournament-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--court-light);
+      border-radius: var(--radius);
+      padding: 1.15rem;
+      box-shadow: var(--shadow);
+    }
+
+    .tournament-card h3 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--court-dark);
+      margin-bottom: 0.25rem;
+    }
+
+    .tournament-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .result-list {
+      list-style: none;
+      font-size: 0.88rem;
+    }
+
+    .result-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.35rem 0;
+      border-bottom: 1px dashed #e5e7eb;
+    }
+
+    .result-list li:last-child {
+      border-bottom: none;
+    }
+
+    .result-pos {
+      font-weight: 700;
+      color: var(--court-green);
+      margin-right: 0.35rem;
+    }
+
+    .result-pts {
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .site-footer {
+      background-color: var(--court-dark);
+      color: #d1fae5;
+      padding: 1.5rem 1.25rem;
+      font-size: 0.85rem;
+    }
+
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    @media (max-width: 640px) {
+      .site-header {
+        padding: 1.5rem 1rem;
+      }
+
+      .container {
+        padding: 1.25rem 1rem 2.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <a href="../index.html" class="home-btn">← Home</a>
+        <span class="brand-eyebrow">Mizoram Tennis Association (MTA) · Affiliated to AITA</span>
+        <h1>Men's Singles Official Rankings</h1>
+        <p>Cumulative ranking points across all sanctioned state &amp; ranking tournaments played</p>
+      </div>
+      <div class="header-meta">
+        <div><strong>Category:</strong> Men's Singles</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="notice-banner">
+      <strong>Sample Data Notice:</strong> Scores, player names, and tournament point rows below are illustrative placeholders for formatting and layout. Replace them with official Mizoram Tennis Association tournament results as published.
+    </div>
+
+    <section class="stats-grid" aria-label="Ranking summary">
+      <div class="stat-card">
+        <div class="stat-label">Tournaments Counted</div>
+        <div class="stat-value" id="tournament-count">5</div>
+        <div class="stat-sub">All Men's Singles events played</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Ranked Players</div>
+        <div class="stat-value" id="player-count">6</div>
+        <div class="stat-sub">Active Men's Singles competitors</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Current #1 Seed</div>
+        <div class="stat-value" id="top-seed-name">Innocent Lalrindika</div>
+        <div class="stat-sub" id="top-seed-pts">520 cumulative points</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Division</div>
+        <div class="stat-value">Men's Singles</div>
+        <div class="stat-sub">Points awarded by round reached</div>
+      </div>
+    </section>
+
+    <section aria-labelledby="cumulative-heading">
+      <div class="section-header">
+        <h2 id="cumulative-heading">Cumulative Men's Singles Standings (All Tournaments Played)</h2>
+        <span>Total = sum of points earned in every tournament played</span>
+      </div>
+
+      <div class="table-card">
+        <table id="rankings-table">
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Player</th>
+              <th>District / Club</th>
+              <th>LO25 Nov</th>
+              <th>KO26 Mar</th>
+              <th>LZO26 Apr</th>
+              <th>MTA GJ26 Oct</th>
+              <th>MO26 Nov</th>
+              <th>Total Pts</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="rank-pill rank-1">1</span></td>
+              <td class="player-name">Innocent Lalrindika</td>
+              <td><span class="district-tag">MPTC</span></td>
+              <td class="pts-col">40</td>
+              <td class="pts-col">120</td>
+              <td class="pts-col">80</td>
+              <td class="pts-col">160</td>
+              <td class="pts-col">120</td>
+              <td class="total-pts">0</td>
+            </tr>
+            <tr>
+              <td><span class="rank-pill rank-2">2</span></td>
+              <td class="player-name">Joseph Zotinkhuma</td>
+              <td><span class="district-tag">K-12</span></td>
+              <td class="pts-col">80</td>
+              <td class="pts-col">80</td>
+              <td class="pts-col">120</td>
+              <td class="pts-col">80</td>
+              <td class="pts-col">80</td>
+              <td class="total-pts">0</td>
+            </tr>
+            <tr>
+              <td><span class="rank-pill rank-3">3</span></td>
+              <td class="player-name">Basil L. Khuma</td>
+              <td><span class="district-tag">K-12</span></td>
+              <td class="pts-col">120</td>
+              <td class="pts-col">40</td>
+              <td class="pts-col">160</td>
+              <td class="pts-col"></td>
+              <td class="pts-col"></td>
+              <td class="total-pts">0</td>
+            </tr>
+            <tr>
+              <td><span class="rank-pill">4</span></td>
+              <td class="player-name">JH. Lalhruaizela</td>
+              <td><span class="district-tag">RTC</span></td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">40</td>
+              <td class="pts-col">80</td>
+              <td class="pts-col">120</td>
+              <td class="pts-col">0</td>
+              <td class="total-pts">0</td>
+            </tr>
+            <tr>
+              <td><span class="rank-pill">5</span></td>
+              <td class="player-name">Calvin Lalremsiama</td>
+              <td><span class="district-tag">ATC</span></td>
+              <td class="pts-col">20</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">40</td>
+              <td class="pts-col">80</td>
+              <td class="pts-col">0</td>
+              <td class="total-pts">0</td>
+            </tr>
+            <tr>
+              <td><span class="rank-pill">6</span></td>
+              <td class="player-name">Lalrempuia Vaiphei</td>
+              <td><span class="district-tag">ATC</span></td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">40</td>
+              <td class="pts-col">40</td>
+              <td class="pts-col">0</td>
+              <td class="total-pts">0</td>
+            </tr>
+            <tr>
+              <td><span class="rank-pill">7</span></td>
+              <td class="player-name">B. Lalruattluanga</td>
+              <td><span class="district-tag">ATC</span></td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">10</td>
+              <td class="pts-col">20</td>
+              <td class="pts-col">40</td>
+              <td class="total-pts">0</td>
+              </tr>
+              <tr>
+              <td><span class="rank-pill">8</span></td>
+              <td class="player-name">Benjamin Lalthanzuala Sailo</td>
+              <td><span class="district-tag">KTC</span></td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">20</td>
+              <td class="pts-col">20</td>
+              <td class="pts-col">20</td>
+              <td class="pts-col">0</td>
+              <td class="total-pts">0</td>
+              </tr>
+              <tr>
+              <td><span class="rank-pill">9</span></td>
+              <td class="player-name">K. Lalliantluanga</td>
+              <td><span class="district-tag">RTC</span></td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">40</td>
+              <td class="pts-col">20</td>
+              <td class="pts-col">0</td>
+              <td class="total-pts">0</td>
+            </tr>
+            <tr>
+              <td><span class="rank-pill">10</span></td>
+              <td class="player-name">Lalropuia</td>
+              <td><span class="district-tag">LDTA</span></td>
+              <td class="pts-col">20</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">40</td>
+              <td class="pts-col">0</td>
+              <td class="total-pts">0</td>
+            </tr>
+            <tr>
+              <td><span class="rank-pill">11</span></td>
+              <td class="player-name">Lalchhawntluanga</td>
+              <td><span class="district-tag">RTC</span></td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">20</td>
+              <td class="pts-col">40</td>
+              <td class="pts-col">0</td>
+              <td class="total-pts">0</td>
+            </tr>
+            <tr>
+              <td><span class="rank-pill">12</span></td>
+              <td class="player-name">Lalhruaitluanga Sailo</td>
+              <td><span class="district-tag">RTC</span></td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">40</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="total-pts">0</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="tournaments-heading">
+      <div class="section-header">
+        <h2 id="tournaments-heading">Results by Tournament Played</h2>
+        <span>Top finishers and awarded points per event</span>
+      </div>
+
+      <div class="tournaments-grid">
+        <article class="tournament-card">
+          <h3>LO25 Nov</h3>
+          <div class="tournament-meta">Played: November · Aizawl</div>
+          <ul class="result-list">
+            <li><span><span class="result-pos">W</span> Basil L. Khuma</span><span class="result-pts">120 pts</span></li>
+            <li><span><span class="result-pos">F</span> Joseph Zotinkhuma</span><span class="result-pts">80 pts</span></li>
+            <li><span><span class="result-pos">SF</span> K. Malsawmtluanga</span><span class="result-pts">45 pts</span></li>
+            <li><span><span class="result-pos">SF</span> Innocent Lalrindika</span><span class="result-pts">40 pts</span></li>
+          </ul>
+        </article>
+
+        <article class="tournament-card">
+          <h3>KO26 Mar</h3>
+          <div class="tournament-meta">Played: March · Aizawl</div>
+          <ul class="result-list">
+            <li><span><span class="result-pos">W</span> Innocent Lalrindika</span><span class="result-pts">120 pts</span></li>
+            <li><span><span class="result-pos">F</span> Joseph Zotinkhuma</span><span class="result-pts">80 pts</span></li>
+            <li><span><span class="result-pos">SF</span> K. Malsawmtluanga</span><span class="result-pts">45 pts</span></li>
+            <li><span><span class="result-pos">SF</span> Basil L. Khuma</span><span class="result-pts">40 pts</span></li>
+          </ul>
+        </article>
+
+        <article class="tournament-card">
+          <h3>LZO26 Apr</h3>
+          <div class="tournament-meta">Played: April · Aizawl</div>
+          <ul class="result-list">
+            <li><span><span class="result-pos">W</span> Basil L. Khuma</span><span class="result-pts">160 pts</span></li>
+            <li><span><span class="result-pos">F</span> Joseph Zotinkhuma</span><span class="result-pts">120 pts</span></li>
+            <li><span><span class="result-pos">SF</span> Innocent Lalrindika</span><span class="result-pts">80 pts</span></li>
+            <li><span><span class="result-pos">SF</span> JH. Lalhruaizela</span><span class="result-pts">80 pts</span></li>
+          </ul>
+        </article>
+
+        <article class="tournament-card">
+          <h3>MTA GJ26 Oct</h3>
+          <div class="tournament-meta">Played: October · Aizawl</div>
+          <ul class="result-list">
+            <li><span><span class="result-pos">W</span> Innocent Lalrindika</span><span class="result-pts">160 pts</span></li>
+            <li><span><span class="result-pos">F</span> JH. Lalhruaizela</span><span class="result-pts">120 pts</span></li>
+            <li><span><span class="result-pos">SF</span> Joseph Zotinkhuma</span><span class="result-pts">80 pts</span></li>
+            <li><span><span class="result-pos">SF</span> Calvin Lalremsiama</span><span class="result-pts">80 pts</span></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong>Mizoram Tennis Association</strong> · Khatla (Near Aijal Club), Aizawl, Mizoram - 796001</div>
+      <div>Men's Singles Points Ledger · HTML, CSS &amp; Auto-Total JS</div>
+    </div>
+  </footer>
+
+  <script>
+    function recalculateRankings() {
+      const table = document.getElementById("rankings-table");
+      if (!table) return;
+
+      const headerCells = table.querySelectorAll("thead th");
+      const tournamentColsCount = Math.max(0, headerCells.length - 4); // excludes Rank, Player, District/Club, Total Pts
+
+      const rows = Array.from(table.querySelectorAll("tbody tr"));
+      let topPlayer = { name: "-", points: -1 };
+
+      rows.forEach((row) => {
+        const ptsCells = Array.from(row.querySelectorAll("td.pts-col"));
+        const totalCell = row.querySelector("td.total-pts");
+
+        // Ensure each row has the same number of tournament point cells as headers
+        while (ptsCells.length < tournamentColsCount && totalCell) {
+          const newCell = document.createElement("td");
+          newCell.className = "pts-col";
+          newCell.textContent = "0";
+          row.insertBefore(newCell, totalCell);
+          ptsCells.push(newCell);
+        }
+
+        const sum = ptsCells.reduce((acc, cell) => {
+          const val = parseFloat(cell.textContent.trim());
+          return acc + (Number.isNaN(val) ? 0 : val);
+        }, 0);
+
+        if (totalCell) {
+          totalCell.textContent = sum;
+        }
+
+        const playerName = row.querySelector(".player-name")?.textContent.trim() || "Unknown";
+        if (sum > topPlayer.points) {
+          topPlayer = { name: playerName, points: sum };
+        }
+      });
+
+      const tournamentCountEl = document.getElementById("tournament-count");
+      const playerCountEl = document.getElementById("player-count");
+      const topSeedNameEl = document.getElementById("top-seed-name");
+      const topSeedPtsEl = document.getElementById("top-seed-pts");
+
+      if (tournamentCountEl) tournamentCountEl.textContent = tournamentColsCount;
+      if (playerCountEl) playerCountEl.textContent = rows.length;
+      if (topSeedNameEl && topPlayer.points >= 0) topSeedNameEl.textContent = topPlayer.name;
+      if (topSeedPtsEl && topPlayer.points >= 0) {
+        topSeedPtsEl.textContent = `${topPlayer.points} cumulative points`;
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", recalculateRankings);
+  </script>
+</body>
+</html>
