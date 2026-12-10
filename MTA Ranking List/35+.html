@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mizoram Tennis Association — 35+ Singles Rankings</title>
+  <title>Mizoram Tennis Association — Men's Singles Rankings</title>
   <style>
     :root {
       --court-green: #14532d;
@@ -35,7 +35,6 @@
       line-height: 1.5;
     }
 
-    /* Header & Banner */
     .site-header {
       background: linear-gradient(135deg, var(--court-dark), var(--court-green));
       color: #ffffff;
@@ -60,7 +59,15 @@
       gap: 0.45rem;
     }
 
-    .home-btn {
+    .nav-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .home-btn,
+    .back-btn {
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
@@ -75,8 +82,16 @@
       transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
 
+    .back-btn {
+      background-color: rgba(234, 179, 8, 0.18);
+      border-color: rgba(253, 224, 71, 0.55);
+      color: #fef08a;
+    }
+
     .home-btn:hover,
-    .home-btn:focus-visible {
+    .home-btn:focus-visible,
+    .back-btn:hover,
+    .back-btn:focus-visible {
       background-color: var(--ball-yellow);
       color: #111827;
       border-color: var(--ball-yellow);
@@ -114,7 +129,6 @@
       color: #f0fdf4;
     }
 
-    /* Main Container */
     .container {
       max-width: 1180px;
       margin: 0 auto;
@@ -131,7 +145,6 @@
       margin-bottom: 1.5rem;
     }
 
-    /* Summary Cards */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -168,7 +181,6 @@
       margin-top: 0.15rem;
     }
 
-    /* Section Headings */
     .section-header {
       display: flex;
       flex-wrap: wrap;
@@ -189,7 +201,6 @@
       color: var(--text-muted);
     }
 
-    /* Ranking Table */
     .table-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -291,7 +302,6 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Tournament Breakdown Cards */
     .tournaments-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
@@ -351,7 +361,6 @@
       white-space: nowrap;
     }
 
-    /* Footer */
     .site-footer {
       background-color: var(--court-dark);
       color: #d1fae5;
@@ -383,13 +392,16 @@
   <header class="site-header">
     <div class="header-inner">
       <div class="header-left">
-        <a href="../index.html" class="home-btn">← Home</a>
+        <nav class="nav-actions" aria-label="Page navigation">
+          <a href="./Ranking Page.html" class="back-btn">← Back</a>
+          <a href="../index.html" class="home-btn">Home</a>
+        </nav>
         <span class="brand-eyebrow">Mizoram Tennis Association (MTA) · Affiliated to AITA</span>
-        <h1>35+ Singles Official Rankings</h1>
+        <h1>35+ Men's Singles Official Rankings</h1>
         <p>Cumulative ranking points across all sanctioned state &amp; ranking tournaments played</p>
       </div>
       <div class="header-meta">
-        <div><strong>Category:</strong> 35+ Singles</div>
+        <div><strong>Category:</strong> 35+ Men's Singles</div>
       </div>
     </div>
   </header>
@@ -398,28 +410,40 @@
     <div class="notice-banner">
       <strong>Sample Data Notice:</strong> Scores, player names, and tournament point rows below are illustrative placeholders for formatting and layout. Replace them with official Mizoram Tennis Association tournament results as published.
     </div>
-
+    <div class="stat-card">
+        <div class="stat-label">Division</div>
+        <div class="stat-value">35+Men's Singles</div>
+        <div class="stat-sub">Points awarded by round reached</div>
+      </div>
+      
     <section class="stats-grid" aria-label="Ranking summary">
       <div class="stat-card">
         <div class="stat-label">Tournaments Counted</div>
-        <div class="stat-value">4</div>
-        <div class="stat-sub">All 35+ Singles events played</div>
+        <div class="stat-value" id="tournament-count">5</div>
+        <div class="stat-sub">All 35+Men's Singles events played</div>
       </div>
       <div class="stat-card">
         <div class="stat-label">Ranked Players</div>
-        <div class="stat-value">6</div>
-        <div class="stat-sub">Active 35+ Singles competitors</div>
+        <div class="stat-value" id="player-count">12</div>
+        <div class="stat-sub">Active 35+ Men's Singles competitors</div>
       </div>
       <div class="stat-card">
         <div class="stat-label">Current #1 Seed</div>
-        <div class="stat-value">Z. Lalhmangaiha</div>
-        <div class="stat-sub">420 cumulative points</div>
+        <div class="stat-value" id="top-seed-name">Joseph Zotinkhuma</div>
       </div>
       <div class="stat-card">
-        <div class="stat-label">Division</div>
-        <div class="stat-value">35+ Singles</div>
-        <div class="stat-sub">Points awarded by round reached</div>
+        <div class="stat-label">Current #2 Seed</div>
+        <div class="stat-value" id="top-seed-name">Benjamin Lalthanzuala Sailo</div>
       </div>
+       <div class="stat-card">
+        <div class="stat-label">Current #3 Seed</div>
+        <div class="stat-value" id="top-seed-name">H. Lalmalsawma</div>
+      </div>
+       <div class="stat-card">
+        <div class="stat-label">Current #4 Seed</div>
+        <div class="stat-value" id="top-seed-name">Joel Murray</div>
+      </div>
+      
     </section>
 
     <section aria-labelledby="cumulative-heading">
@@ -429,7 +453,7 @@
       </div>
 
       <div class="table-card">
-        <table>
+        <table id="rankings-table">
           <thead>
             <tr>
               <th>Rank</th>
@@ -446,64 +470,685 @@
           <tbody>
             <tr>
               <td><span class="rank-pill rank-1">1</span></td>
-              <td class="player-name">Joseph Zotinkhuma</td>
-              <td><span class="district-tag">K-12</span></td>
+              <td class="player-name">Innocent Lalrindika</td>
+              <td><span class="district-tag">MPTC</span></td>
+              <td class="pts-col">40</td>
               <td class="pts-col">120</td>
-              <td class="pts-col">120</td>
+              <td class="pts-col">80</td>
               <td class="pts-col">160</td>
-              <td class="pts-col">120</td>
               <td class="pts-col">120</td>
               <td class="total-pts">0</td>
             </tr>
             <tr>
               <td><span class="rank-pill rank-2">2</span></td>
-              <td class="player-name">R. Lalremruata</td>
-              <td><span class="district-tag">Lunglei</span></td>
+              <td class="player-name">Joseph Zotinkhuma</td>
+              <td><span class="district-tag">K-12</span></td>
+              <td class="pts-col">80</td>
               <td class="pts-col">80</td>
               <td class="pts-col">120</td>
               <td class="pts-col">80</td>
-              <td class="pts-col">100</td>
-              <td class="total-pts">380</td>
+              <td class="pts-col">80</td>
+              <td class="total-pts">0</td>
             </tr>
             <tr>
               <td><span class="rank-pill rank-3">3</span></td>
-              <td class="player-name">H. Vanlalpeka</td>
-              <td><span class="district-tag">Aizawl</span></td>
-              <td class="pts-col">100</td>
-              <td class="pts-col">60</td>
-              <td class="pts-col">60</td>
+              <td class="player-name">Basil L. Khuma</td>
+              <td><span class="district-tag">K-12</span></td>
               <td class="pts-col">120</td>
-              <td class="total-pts">340</td>
+              <td class="pts-col">40</td>
+              <td class="pts-col">160</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="total-pts">0</td>
             </tr>
             <tr>
               <td><span class="rank-pill">4</span></td>
-              <td class="player-name">C. Lalthazuala</td>
-              <td><span class="district-tag">Champhai</span></td>
-              <td class="pts-col">60</td>
+              <td class="player-name">JH. Lalhruaizela</td>
+              <td><span class="district-tag">RTC</span></td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">40</td>
               <td class="pts-col">80</td>
-              <td class="pts-col">100</td>
-              <td class="pts-col">45</td>
-              <td class="total-pts">285</td>
+              <td class="pts-col">120</td>
+              <td class="pts-col">0</td>
+              <td class="total-pts">0</td>
             </tr>
             <tr>
               <td><span class="rank-pill">5</span></td>
-              <td class="player-name">K. Malsawmtluanga</td>
-              <td><span class="district-tag">Kolasib</span></td>
-              <td class="pts-col">45</td>
-              <td class="pts-col">45</td>
-              <td class="pts-col">45</td>
-              <td class="pts-col">60</td>
-              <td class="total-pts">195</td>
+              <td class="player-name">Calvin Lalremsiama</td>
+              <td><span class="district-tag">ATC</span></td>
+              <td class="pts-col">20</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">40</td>
+              <td class="pts-col">80</td>
+              <td class="pts-col">0</td>
+              <td class="total-pts">0</td>
             </tr>
             <tr>
               <td><span class="rank-pill">6</span></td>
-              <td class="player-name">T. Laldinpuia</td>
-              <td><span class="district-tag">Serchhip</span></td>
-              <td class="pts-col">30</td>
-              <td class="pts-col">30</td>
-              <td class="pts-col">30</td>
-              <td class="pts-col">45</td>
-              <td class="total-pts">135</td>
+              <td class="player-name">Lalrempuia Vaiphei</td>
+              <td><span class="district-tag">ATC</span></td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">40</td>
+              <td class="pts-col">40</td>
+              <td class="pts-col">0</td>
+              <td class="total-pts">0</td>
+            </tr>
+            <tr>
+              <td><span class="rank-pill">7</span></td>
+              <td class="player-name">B. Lalruattluanga</td>
+              <td><span class="district-tag">ATC</span></td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">10</td>
+              <td class="pts-col">20</td>
+              <td class="pts-col">40</td>
+              <td class="total-pts">0</td>
+            </tr>
+            <tr>
+              <td><span class="rank-pill">8</span></td>
+              <td class="player-name">Benjamin Lalthanzuala Sailo</td>
+              <td><span class="district-tag">KTC</span></td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">20</td>
+              <td class="pts-col">20</td>
+              <td class="pts-col">20</td>
+              <td class="pts-col">0</td>
+              <td class="total-pts">0</td>
+            </tr>
+            <tr>
+              <td><span class="rank-pill">9</span></td>
+              <td class="player-name">K. Lalliantluanga</td>
+              <td><span class="district-tag">RTC</span></td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">40</td>
+              <td class="pts-col">20</td>
+              <td class="pts-col">0</td>
+              <td class="total-pts">0</td>
+            </tr>
+            <tr>
+              <td><span class="rank-pill">10</span></td>
+              <td class="player-name">Lalropuia</td>
+              <td><span class="district-tag">LDTA</span></td>
+              <td class="pts-col">20</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">40</td>
+              <td class="pts-col">0</td>
+              <td class="total-pts">0</td>
+            </tr>
+            <tr>
+              <td><span class="rank-pill">11</span></td>
+              <td class="player-name">Lalchhawntluanga</td>
+              <td><span class="district-tag">RTC</span></td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">20</td>
+              <td class="pts-col">40</td>
+              <td class="pts-col">0</td>
+              <td class="total-pts">0</td>
+            </tr>
+            <tr>
+              <td><span class="rank-pill">12</span></td>
+              <td class="player-name">Lalhruaitluanga Sailo</td>
+              <td><span class="district-tag">RTC</span></td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">40</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="total-pts">0</td>
+            </tr>
+            <tr>
+              <td><span class="rank-pill">13</span></td>
+              <td class="player-name">H. Lalmuanzuala</td>
+              <td><span class="district-tag">LDTA</span></td>
+              <td class="pts-col">40</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="total-pts">0</td>
+            </tr>
+            <tr>
+              <td><span class="rank-pill">14</span></td>
+              <td class="player-name">K. Lalrinawma</td>
+              <td><span class="district-tag">ATC</span></td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">40</td>
+              <td class="pts-col">0</td>
+              <td class="total-pts">0</td>
+            </tr>
+            <tr>
+              <td><span class="rank-pill">15</span></td>
+              <td class="player-name">C. Lalrinsanga</td>
+              <td><span class="district-tag">MDTA</span></td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">20</td>
+              <td class="pts-col">20</td>
+              <td class="total-pts">0</td>
+            </tr>
+            <tr>
+              <td><span class="rank-pill">16</span></td>
+              <td class="player-name">Lalchhandama Sailo</td>
+              <td><span class="district-tag">MDTA</span></td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">20</td>
+              <td class="pts-col">20</td>
+              <td class="total-pts">0</td>
+            </tr>
+            <tr>
+              <td><span class="rank-pill">17</span></td>
+              <td class="player-name">Lalhmanchhuana</td>
+              <td><span class="district-tag">NTC</span></td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">40</td>
+              <td class="pts-col">0</td>
+              <td class="total-pts">0</td>
+            </tr>
+            <tr>
+              <td><span class="rank-pill">18</span></td>
+              <td class="player-name">Roluahpuia</td>
+              <td><span class="district-tag">THETA</span></td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">20</td>
+              <td class="pts-col">10</td>
+              <td class="pts-col">0</td>
+              <td class="total-pts">0</td>
+            </tr>
+            <tr>
+              <td><span class="rank-pill">19</span></td>
+              <td class="player-name">HL. Thangvuta</td>
+              <td><span class="district-tag">SDTA</span></td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">20</td>
+              <td class="pts-col">10</td>
+              <td class="pts-col">0</td>
+              <td class="total-pts">0</td>
+            </tr>
+            <tr>
+              <td><span class="rank-pill">20</span></td>
+              <td class="player-name">Lalchhanhima</td>
+              <td><span class="district-tag">ATC</span></td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">20</td>
+              <td class="pts-col">10</td>
+              <td class="pts-col">0</td>
+              <td class="total-pts">0</td>
+            </tr>
+            <tr>
+              <td><span class="rank-pill">21</span></td>
+              <td class="player-name">Rosangkima Hlondo</td>
+              <td><span class="district-tag">BVT</span></td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">20</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="total-pts">0</td>
+            </tr>
+            <tr>
+              <td><span class="rank-pill">22</span></td>
+              <td class="player-name">Lalhriatpuia</td>
+              <td><span class="district-tag">RTC</span></td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">20</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="total-pts">0</td>
+            </tr>
+            <tr>
+              <td><span class="rank-pill">23</span></td>
+              <td class="player-name">Lalmuanpuia</td>
+              <td><span class="district-tag">ATC</span></td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">20</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="total-pts">0</td>
+            </tr>
+            <tr>
+              <td><span class="rank-pill">24</span></td>
+              <td class="player-name">Zothanpuia</td>
+              <td><span class="district-tag">RTC</span></td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">20</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="total-pts">0</td>
+            </tr>
+            <tr>
+              <td><span class="rank-pill">25</span></td>
+              <td class="player-name">Richard Lalduhsaka</td>
+              <td><span class="district-tag">K-12</span></td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">10</td>
+              <td class="pts-col">10</td>
+              <td class="pts-col">0</td>
+              <td class="total-pts">0</td>
+            </tr>
+            <tr>
+              <td><span class="rank-pill">25</span></td>
+              <td class="player-name">K. Lalremtluanga</td>
+              <td><span class="district-tag">RTC</span></td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">20</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="total-pts">0</td>
+            </tr>
+            <tr>
+              <td><span class="rank-pill">26</span></td>
+              <td class="player-name">Lalrinpuia</td>
+              <td><span class="district-tag">LDTA</span></td>
+              <td class="pts-col">20</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="total-pts">0</td>
+            </tr>
+            <tr>
+              <td><span class="rank-pill">27</span></td>
+              <td class="player-name">Victor Lalchhanhima</td>
+              <td><span class="district-tag">TCZ</span></td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">10</td>
+              <td class="pts-col">10</td>
+              <td class="total-pts">0</td>
+            </tr>
+            <tr>
+              <td><span class="rank-pill">28</span></td>
+              <td class="player-name">Nelson Chawngthu</td>
+              <td><span class="district-tag">LDTA</span></td>
+              <td class="pts-col">20</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="total-pts">0</td>
+            </tr>
+            <tr>
+              <td><span class="rank-pill">29</span></td>
+              <td class="player-name">Joseph Zoremsanga</td>
+              <td><span class="district-tag">KDTA</span></td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">20</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="total-pts">0</td>
+            </tr>
+            <tr>
+              <td><span class="rank-pill">30</span></td>
+              <td class="player-name">Israel Lalnithanga</td>
+              <td><span class="district-tag">MPTC</span></td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">20</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="total-pts">0</td>
+            </tr>
+            <tr>
+              <td><span class="rank-pill">31</span></td>
+              <td class="player-name">K. Zomuanpuia</td>
+              <td><span class="district-tag">KDTA</span></td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">20</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="total-pts">0</td>
+            </tr>
+            <tr>
+              <td><span class="rank-pill">32</span></td>
+              <td class="player-name">Ethan Lalmuana</td>
+              <td><span class="district-tag">K-12</span></td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">20</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="total-pts">0</td>
+            </tr>
+            <tr>
+              <td><span class="rank-pill">33</span></td>
+              <td class="player-name">Lalremsanga Sailo</td>
+              <td><span class="district-tag">MDTA</span></td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">20</td>
+              <td class="pts-col">0</td>
+              <td class="total-pts">0</td>
+            </tr>
+            <tr>
+              <td><span class="rank-pill">34</span></td>
+              <td class="player-name">Lalrinfela</td>
+              <td><span class="district-tag">MDTA</span></td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">10</td>
+              <td class="pts-col">10</td>
+              <td class="total-pts">0</td>
+            </tr>
+            <tr>
+              <td><span class="rank-pill">35</span></td>
+              <td class="player-name">Victor Lalrohlua</td>
+              <td><span class="district-tag">MDTA</span></td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">20</td>
+              <td class="total-pts">0</td>
+            </tr>
+            <tr>
+              <td><span class="rank-pill">36</span></td>
+              <td class="player-name">Joel Murray</td>
+              <td><span class="district-tag">ATC</span></td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">10</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="total-pts">0</td>
+            </tr>
+            <tr>
+              <td><span class="rank-pill">37</span></td>
+              <td class="player-name">Laltluangkima Chawngthu</td>
+              <td><span class="district-tag">BVT</span></td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">10</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="total-pts">0</td>
+            </tr>
+            <tr>
+              <td><span class="rank-pill">38</span></td>
+              <td class="player-name">Paul Ramengmawia</td>
+              <td><span class="district-tag">LDTC</span></td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">10</td>
+              <td class="pts-col">0</td>
+              <td class="total-pts">0</td>
+            </tr>
+            <tr>
+              <td><span class="rank-pill">39</span></td>
+              <td class="player-name">C. Lalthlamuana</td>
+              <td><span class="district-tag">CDTA</span></td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">10</td>
+              <td class="pts-col">0</td>
+              <td class="total-pts">0</td>
+            </tr>
+            <tr>
+              <td><span class="rank-pill">40</span></td>
+              <td class="player-name">H. Vanlalpekhlua</td>
+              <td><span class="district-tag">SDTA</span></td>
+              <td class="pts-col">10</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="total-pts">0</td>
+            </tr>
+            <tr>
+              <td><span class="rank-pill">41</span></td>
+              <td class="player-name">Frederick Lalhruaitluanga</td>
+              <td><span class="district-tag">ATC</span></td>
+              <td class="pts-col">10</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="total-pts">0</td>
+            </tr>
+            <tr>
+              <td><span class="rank-pill">42</span></td>
+              <td class="player-name">C. Lalmuanawma</td>
+              <td><span class="district-tag">LDTA</span></td>
+              <td class="pts-col">10</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="total-pts">0</td>
+            </tr>
+            <tr>
+              <td><span class="rank-pill">43</span></td>
+              <td class="player-name">C. Lalmuanawma</td>
+              <td><span class="district-tag">LDTA</span></td>
+              <td class="pts-col">10</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="total-pts">0</td>
+            </tr>
+            <tr>
+              <td><span class="rank-pill">44</span></td>
+              <td class="player-name">Lalrammuanawma</td>
+              <td><span class="district-tag">LDTA</span></td>
+              <td class="pts-col">10</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="total-pts">0</td>
+            </tr>
+            <tr>
+              <td><span class="rank-pill">45</span></td>
+              <td class="player-name">Samuel Lalthakima</td>
+              <td><span class="district-tag">LDTA</span></td>
+              <td class="pts-col">10</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="total-pts">0</td>
+            </tr>
+            <tr>
+              <td><span class="rank-pill">46</span></td>
+              <td class="player-name">K. Lalthangliana</td>
+              <td><span class="district-tag">RTC</span></td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">10</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="total-pts">0</td>
+            </tr>
+            <tr>
+              <td><span class="rank-pill">47</span></td>
+              <td class="player-name">Nixon Vanlalruata</td>
+              <td><span class="district-tag">RTC</span></td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">10</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="total-pts">0</td>
+            </tr>
+            <tr>
+              <td><span class="rank-pill">48</span></td>
+              <td class="player-name">Lalhundika</td>
+              <td><span class="district-tag">ATC</span></td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">10</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="total-pts">0</td>
+            </tr>
+            <tr>
+              <td><span class="rank-pill">49</span></td>
+              <td class="player-name">Valpuia Pulamte</td>
+              <td><span class="district-tag">NTC</span></td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">10</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="total-pts">0</td>
+            </tr>
+            <tr>
+              <td><span class="rank-pill">50</span></td>
+              <td class="player-name">Lalthakima</td>
+              <td><span class="district-tag">KzDTA</span></td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">10</td>
+              <td class="pts-col">0</td>
+              <td class="total-pts">0</td>
+            </tr>
+            <tr>
+              <td><span class="rank-pill">51</span></td>
+              <td class="player-name">Lalmuanawma</td>
+              <td><span class="district-tag">BVT</span></td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">10</td>
+              <td class="pts-col">0</td>
+              <td class="total-pts">0</td>
+            </tr>
+            <tr>
+              <td><span class="rank-pill">52</span></td>
+              <td class="player-name">R. Lalruatfela</td>
+              <td><span class="district-tag">KzDTA</span></td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">10</td>
+              <td class="pts-col">0</td>
+              <td class="total-pts">0</td>
+            </tr>
+            <tr>
+              <td><span class="rank-pill">53</span></td>
+              <td class="player-name">RD Hnamte</td>
+              <td><span class="district-tag">RTC</span></td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">10</td>
+              <td class="pts-col">0</td>
+              <td class="total-pts">0</td>
+            </tr>
+            <tr>
+              <td><span class="rank-pill">54</span></td>
+              <td class="player-name">H. Lalmalsawma</td>
+              <td><span class="district-tag">K-12</span></td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">10</td>
+              <td class="total-pts">0</td>
+            </tr>
+            <tr>
+              <td><span class="rank-pill">55</span></td>
+              <td class="player-name">Hmangaihsanga</td>
+              <td><span class="district-tag">MDTA</span></td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">10</td>
+              <td class="total-pts">0</td>
+            </tr>
+            <tr>
+              <td><span class="rank-pill">56</span></td>
+              <td class="player-name">Lallawmkima</td>
+              <td><span class="district-tag">MDTA</span></td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">10</td>
+              <td class="total-pts">0</td>
+            </tr>
+            <tr>
+              <td><span class="rank-pill">57</span></td>
+              <td class="player-name">Zodinpuia</td>
+              <td><span class="district-tag">MDTA</span></td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">10</td>
+              <td class="total-pts">0</td>
+            </tr>
+            <tr>
+              <td><span class="rank-pill">58</span></td>
+              <td class="player-name">Lalremtluanga Vaiphei</td>
+              <td><span class="district-tag">MDTA</span></td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">10</td>
+              <td class="total-pts">0</td>
+            </tr>
+            <tr>
+              <td><span class="rank-pill">59</span></td>
+              <td class="player-name">C. Vanlalduata</td>
+              <td><span class="district-tag">MDTA</span></td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">10</td>
+              <td class="total-pts">0</td>
+            </tr>
+            <tr>
+              <td><span class="rank-pill">60</span></td>
+              <td class="player-name">Ducan Malsawmtluanga</td>
+              <td><span class="district-tag">MDTA</span></td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">05</td>
+              <td class="total-pts">0</td>
+            </tr>
+            <tr>
+              <td><span class="rank-pill">61</span></td>
+              <td class="player-name">Vanlalhriatkima</td>
+              <td><span class="district-tag">MDTA</span></td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">0</td>
+              <td class="pts-col">05</td>
+              <td class="total-pts">0</td>
             </tr>
           </tbody>
         </table>
@@ -518,46 +1163,46 @@
 
       <div class="tournaments-grid">
         <article class="tournament-card">
-          <h3>Aizawl Open 35+ Singles</h3>
-          <div class="tournament-meta">Played: March · Khatla Courts, Aizawl</div>
-          <ul class="result-list">
-            <li><span><span class="result-pos">W</span> Z. Lalhmangaiha</span><span class="result-pts">120 pts</span></li>
-            <li><span><span class="result-pos">F</span> H. Vanlalpeka</span><span class="result-pts">100 pts</span></li>
-            <li><span><span class="result-pos">SF</span> R. Lalremruata</span><span class="result-pts">80 pts</span></li>
-            <li><span><span class="result-pos">SF</span> C. Lalthazuala</span><span class="result-pts">60 pts</span></li>
-          </ul>
-        </article>
-
-        <article class="tournament-card">
-          <h3>Monsoon Cup 35+ Singles</h3>
-          <div class="tournament-meta">Played: July · Aizawl</div>
-          <ul class="result-list">
-            <li><span><span class="result-pos">W</span> R. Lalremruata</span><span class="result-pts">120 pts</span></li>
-            <li><span><span class="result-pos">F</span> Z. Lalhmangaiha</span><span class="result-pts">100 pts</span></li>
-            <li><span><span class="result-pos">SF</span> C. Lalthazuala</span><span class="result-pts">80 pts</span></li>
-            <li><span><span class="result-pos">SF</span> H. Vanlalpeka</span><span class="result-pts">60 pts</span></li>
-          </ul>
-        </article>
-
-        <article class="tournament-card">
-          <h3>Mizoram State Masters 35+</h3>
-          <div class="tournament-meta">Played: October · Aizawl</div>
-          <ul class="result-list">
-            <li><span><span class="result-pos">W</span> Z. Lalhmangaiha</span><span class="result-pts">120 pts</span></li>
-            <li><span><span class="result-pos">F</span> C. Lalthazuala</span><span class="result-pts">100 pts</span></li>
-            <li><span><span class="result-pos">SF</span> R. Lalremruata</span><span class="result-pts">80 pts</span></li>
-            <li><span><span class="result-pos">SF</span> H. Vanlalpeka</span><span class="result-pts">60 pts</span></li>
-          </ul>
-        </article>
-
-        <article class="tournament-card">
-          <h3>Winter Shield 35+ Singles</h3>
+          <h3>LO25 Nov</h3>
           <div class="tournament-meta">Played: November · Aizawl</div>
           <ul class="result-list">
-            <li><span><span class="result-pos">W</span> H. Vanlalpeka</span><span class="result-pts">120 pts</span></li>
-            <li><span><span class="result-pos">F</span> R. Lalremruata</span><span class="result-pts">100 pts</span></li>
-            <li><span><span class="result-pos">SF</span> Z. Lalhmangaiha</span><span class="result-pts">80 pts</span></li>
-            <li><span><span class="result-pos">QF</span> K. Malsawmtluanga</span><span class="result-pts">60 pts</span></li>
+            <li><span><span class="result-pos">W</span> Basil L. Khuma</span><span class="result-pts">120 pts</span></li>
+            <li><span><span class="result-pos">F</span> Joseph Zotinkhuma</span><span class="result-pts">80 pts</span></li>
+            <li><span><span class="result-pos">SF</span> K. Malsawmtluanga</span><span class="result-pts">45 pts</span></li>
+            <li><span><span class="result-pos">SF</span> Innocent Lalrindika</span><span class="result-pts">40 pts</span></li>
+          </ul>
+        </article>
+
+        <article class="tournament-card">
+          <h3>KO26 Mar</h3>
+          <div class="tournament-meta">Played: March · Aizawl</div>
+          <ul class="result-list">
+            <li><span><span class="result-pos">W</span> Innocent Lalrindika</span><span class="result-pts">120 pts</span></li>
+            <li><span><span class="result-pos">F</span> Joseph Zotinkhuma</span><span class="result-pts">80 pts</span></li>
+            <li><span><span class="result-pos">SF</span> K. Malsawmtluanga</span><span class="result-pts">45 pts</span></li>
+            <li><span><span class="result-pos">SF</span> Basil L. Khuma</span><span class="result-pts">40 pts</span></li>
+          </ul>
+        </article>
+
+        <article class="tournament-card">
+          <h3>LZO26 Apr</h3>
+          <div class="tournament-meta">Played: April · Aizawl</div>
+          <ul class="result-list">
+            <li><span><span class="result-pos">W</span> Basil L. Khuma</span><span class="result-pts">160 pts</span></li>
+            <li><span><span class="result-pos">F</span> Joseph Zotinkhuma</span><span class="result-pts">120 pts</span></li>
+            <li><span><span class="result-pos">SF</span> Innocent Lalrindika</span><span class="result-pts">80 pts</span></li>
+            <li><span><span class="result-pos">SF</span> JH. Lalhruaizela</span><span class="result-pts">80 pts</span></li>
+          </ul>
+        </article>
+
+        <article class="tournament-card">
+          <h3>MTA GJ26 Oct</h3>
+          <div class="tournament-meta">Played: October · Aizawl</div>
+          <ul class="result-list">
+            <li><span><span class="result-pos">W</span> Innocent Lalrindika</span><span class="result-pts">160 pts</span></li>
+            <li><span><span class="result-pos">F</span> JH. Lalhruaizela</span><span class="result-pts">120 pts</span></li>
+            <li><span><span class="result-pos">SF</span> Joseph Zotinkhuma</span><span class="result-pts">80 pts</span></li>
+            <li><span><span class="result-pos">SF</span> Calvin Lalremsiama</span><span class="result-pts">80 pts</span></li>
           </ul>
         </article>
       </div>
@@ -567,8 +1212,77 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <div><strong>Mizoram Tennis Association</strong> · Khatla (Near Aijal Club), Aizawl, Mizoram - 796001</div>
-      <div>35+ Singles Points Ledger · Pure HTML &amp; CSS</div>
+      <div>Men's Singles Points Ledger · HTML, CSS &amp; Auto-Total JS</div>
     </div>
   </footer>
+
+  <script>
+    function recalculateRankings() {
+      const table = document.getElementById("rankings-table");
+      if (!table) return;
+
+      const headerCells = table.querySelectorAll("thead th");
+      const tournamentColsCount = Math.max(0, headerCells.length - 4); // excludes Rank, Player, District/Club, Total Pts
+
+      const tbody = table.querySelector("tbody");
+      const rows = Array.from(tbody.querySelectorAll("tr"));
+
+      const computedRows = rows.map((row) => {
+        const ptsCells = Array.from(row.querySelectorAll("td.pts-col"));
+        const totalCell = row.querySelector("td.total-pts");
+
+        while (ptsCells.length < tournamentColsCount && totalCell) {
+          const newCell = document.createElement("td");
+          newCell.className = "pts-col";
+          newCell.textContent = "0";
+          row.insertBefore(newCell, totalCell);
+          ptsCells.push(newCell);
+        }
+
+        const sum = ptsCells.reduce((acc, cell) => {
+          const val = parseFloat(cell.textContent.trim());
+          return acc + (Number.isNaN(val) ? 0 : val);
+        }, 0);
+
+        if (totalCell) {
+          totalCell.textContent = sum;
+        }
+
+        const playerName = row.querySelector(".player-name")?.textContent.trim() || "Unknown";
+        return { row, sum, playerName };
+      });
+
+      computedRows.sort((a, b) => b.sum - a.sum);
+
+      computedRows.forEach((item, index) => {
+        const rank = index + 1;
+        tbody.appendChild(item.row);
+        const pill = item.row.querySelector(".rank-pill");
+        if (pill) {
+          pill.textContent = rank;
+          pill.classList.remove("rank-1", "rank-2", "rank-3");
+          if (rank === 1) pill.classList.add("rank-1");
+          else if (rank === 2) pill.classList.add("rank-2");
+          else if (rank === 3) pill.classList.add("rank-3");
+        }
+      });
+
+      const topPlayer = computedRows[0] || { playerName: "-", sum: 0 };
+
+      const tournamentCountEl = document.getElementById("tournament-count");
+      const playerCountEl = document.getElementById("player-count");
+      const topSeedNameEl = document.getElementById("top-seed-name");
+      const topSeedPtsEl = document.getElementById("top-seed-pts");
+
+      if (tournamentCountEl) tournamentCountEl.textContent = tournamentColsCount;
+      if (playerCountEl) playerCountEl.textContent = computedRows.length;
+      if (topSeedNameEl && computedRows.length > 0) topSeedNameEl.textContent = topPlayer.playerName;
+      if (topSeedPtsEl && computedRows.length > 0) {
+        topSeedPtsEl.textContent = `${topPlayer.sum} cumulative points`;
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", recalculateRankings);
+  </script>
 </body>
 </html>
